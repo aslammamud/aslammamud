@@ -1,556 +1,900 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-	<meta charset="utf-8">
-	<title>Aslam Mamud</title>
-	<link rel="icon" href="img/logo.png" type="image/x-icon">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aslam Mamud Portfolio</title>
+<link rel="icon" href="img/logo.png" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: slim sticky top bar, then sections that each change shape (switcher, stories, demo, loadout, builder) so the page never settles into a list. */
+:root {
+  --bg: #eef0ea;
+  --surface: #f8f9f5;
+  --fg: #141815;
+  --muted: #5c655f;
+  --line: #d5dad2;
+  --accent: #1f5d4c;
+  --accent-soft: #d7e6df;
+  --mark: #f3c54d;
+  --on-mark: #141815;
+  --code-bg: #141815;
+  --code-fg: #dfe6df;
+  --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1311; --surface: #171c19; --fg: #e6ebe5; --muted: #95a198; --line: #2a322d;
+    --accent: #84d3b4; --accent-soft: #1c2d26; --mark: #e9b93b; --on-mark: #141815;
+    --code-bg: #080a09; --code-fg: #dfe6df;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1311; --surface: #171c19; --fg: #e6ebe5; --muted: #95a198; --line: #2a322d;
+  --accent: #84d3b4; --accent-soft: #1c2d26; --mark: #e9b93b; --on-mark: #141815;
+  --code-bg: #080a09; --code-fg: #dfe6df;
+  color-scheme: dark;
+}
 
-	<script type="text/javascript" src="js/jquery.min.js"></script>
-	<script type="text/javascript" src="js/bootstrap.min.js"></script>
-	<script type="text/javascript" src="js/anime.min.js"></script>
+* { box-sizing: border-box; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1rem/1.65 var(--body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3, h4 { font-family: var(--display); text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.label { font: 500 .72rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.wrap { max-width: 1120px; margin-inline: auto; padding-inline: 24px; }
 
-	<link rel="stylesheet" href="css/bootstrap.min.css">
-	<link rel="stylesheet" type="text/css" href="css/stylesheet.css">
+/* ---------- Top bar ---------- */
+.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+  background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 800 1.05rem/1 var(--display); letter-spacing: -.02em; }
+.mono-badge { width: 32px; height: 32px; border-radius: 9px; background: var(--accent); color: var(--bg); display: grid; place-items: center; font-size: .8rem; }
+.top nav { display: flex; gap: 22px; font-size: .92rem; }
+.top nav a { text-decoration: none; color: var(--muted); }
+.top nav a:hover { color: var(--fg); }
+.status { display: inline-flex; align-items: center; gap: 8px; font: 500 .75rem/1 var(--mono); color: var(--accent); white-space: nowrap; }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .3; } }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+  font: 600 .92rem/1 var(--body); padding: 13px 18px; border-radius: 10px; border: 1px solid var(--fg);
+  background: var(--fg); color: var(--bg); text-decoration: none; transition: transform .15s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+
+main { display: grid; gap: 112px; padding-block: 56px 48px; }
+section { scroll-margin-top: 80px; }
+.sec-intro { display: grid; gap: 10px; margin-bottom: 32px; max-width: 640px; }
+.sec-intro h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.05; }
+.sec-intro p { color: var(--muted); font-size: 1.05rem; }
+
+/* ---------- Hero / audience switcher ---------- */
+.hero { display: grid; gap: 28px; }
+.hello { display: flex; align-items: center; gap: 14px; }
+.face { width: 56px; height: 56px; border-radius: 16px; background: var(--accent); color: var(--bg); display: grid; place-items: center; font: 800 1.2rem/1 var(--display); flex: none; }
+.hello p { font-size: 1.05rem; line-height: 1.4; }
+.hello p span { color: var(--muted); }
+.ask { font: 600 1rem/1.3 var(--display); }
+.doors { display: flex; flex-wrap: wrap; gap: 10px; }
+.door {
+  cursor: pointer; border: 1px solid var(--line); background: var(--surface); border-radius: 999px;
+  padding: 11px 18px; font-weight: 500; font-size: .95rem; transition: background .2s, border-color .2s, color .2s;
+}
+.door:hover { border-color: var(--accent); }
+.door[aria-selected="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.pitch { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+.pitch h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); font-weight: 800; line-height: 1; letter-spacing: -.05em; }
+.pitch h1 em { font-style: normal; background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 88% / 100% .28em; }
+.pitch .sub { color: var(--muted); font-size: 1.12rem; max-width: 52ch; margin-top: 20px; }
+.pitch .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.proof { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.proof div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; align-items: baseline; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.proof b { font: 800 1.6rem/1 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--accent); }
+.proof span { font-size: .92rem; color: var(--muted); line-height: 1.45; }
+.panel { animation: rise .45s cubic-bezier(.2,.7,.2,1); }
+@keyframes rise { from { transform: translateY(8px); opacity: .4; } }
+
+/* ---------- Field notes ---------- */
+.notes { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; }
+.notes .side { display: grid; gap: 20px; }
+.note { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; display: grid; gap: 18px; align-content: start; }
+.note h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+.note.big h3 { font-size: 2rem; }
+.beats { display: grid; gap: 12px; }
+.beats div { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 12px; }
+.beats dt, .beats .k { font: 500 .7rem/1.9 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.beats p { color: var(--fg); }
+.beats .win { color: var(--accent); font-weight: 600; }
+pre {
+  margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: 12px; padding: 18px;
+  font: 400 .8rem/1.6 var(--mono); overflow-x: auto;
+}
+pre .c { color: #8a978f; } pre .k { color: #84d3b4; } pre .s { color: #f3c54d; }
+.note .meta { display: flex; gap: 8px; flex-wrap: wrap; }
+.note .meta span { font: 500 .7rem/1 var(--mono); padding: 6px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+
+/* ---------- Demo ---------- */
+.demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.demo .copy { display: grid; gap: 18px; }
+.demo .copy p { color: var(--muted); font-size: 1.05rem; max-width: 50ch; }
+.demo ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.demo li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; font-size: .95rem; }
+.demo li span:first-child { font: 500 .72rem/1.9 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.stage { background: var(--accent); border-radius: 28px; padding: 36px 24px; display: grid; justify-items: center; gap: 18px; }
+.phone {
+  width: 250px; max-width: 100%; border-radius: 34px; background: var(--bg); border: 7px solid var(--fg);
+  padding: 18px 16px; display: grid; gap: 14px; box-shadow: 0 30px 60px -24px rgb(0 0 0 / .5);
+}
+.phone .bar { font: 500 .66rem var(--mono); color: var(--muted); display: flex; justify-content: space-between; }
+.scan { position: relative; border-radius: 16px; background: var(--surface); aspect-ratio: 1; max-width: 100%; display: grid; place-items: center; overflow: hidden; }
+.scan canvas { width: 66%; aspect-ratio: 1; max-width: 100%; image-rendering: pixelated; transition: opacity .2s; }
+.scan::after { content: ""; position: absolute; left: 12%; right: 12%; height: 2px; top: 18%; background: var(--mark); box-shadow: 0 0 14px var(--mark); animation: scanline 2.4s ease-in-out infinite alternate; }
+.scan.busy canvas { opacity: .35; }
+@keyframes scanline { to { top: 82%; } }
+.result { display: grid; gap: 8px; min-height: 128px; }
+.result b { font: 800 1.05rem/1.2 var(--display); }
+.result small { color: var(--muted); font-size: .75rem; }
+.variants { display: flex; flex-wrap: wrap; gap: 6px; }
+.variants span { font: 500 .68rem/1 var(--mono); padding: 6px 7px; border-radius: 6px; border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.variants span.low { border-color: var(--mark); background: color-mix(in srgb, var(--mark) 22%, transparent); }
+.variants span.out { color: var(--muted); text-decoration: line-through; }
+.stage .btn { background: var(--bg); color: var(--fg); border-color: var(--bg); }
+.stage .label { color: color-mix(in srgb, var(--bg) 75%, var(--accent)); }
+
+/* ---------- Projects ---------- */
+.proj-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+.proj-head .sec-intro { margin-bottom: 0; }
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.proj { grid-column: span 3; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px; display: grid; gap: 16px; align-content: start; }
+.proj.w4 { grid-column: span 4; } .proj.w2 { grid-column: span 2; }
+.proj .kind { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.lock { font: 500 .68rem/1.4 var(--mono); color: var(--muted); white-space: nowrap; }
+.proj h3 { font-size: 1.6rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+.proj > p { color: var(--muted); }
+.proj ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: .93rem; }
+.proj li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 8px; }
+.proj li::before { content: "↳"; color: var(--accent); font-family: var(--mono); }
+.proj .meta { display: flex; gap: 6px; flex-wrap: wrap; }
+.proj .meta span { font: 500 .7rem/1 var(--mono); padding: 6px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+.viz { border: 1px solid var(--line); background: var(--bg); border-radius: 14px; padding: 14px; display: grid; gap: 10px; }
+.viz .cap { display: flex; justify-content: space-between; gap: 8px; font: 500 .66rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.bars { display: flex; align-items: end; gap: 4px; height: 70px; }
+.bars i { flex: 1; background: var(--accent); border-radius: 3px 3px 0 0; opacity: .85; transform-origin: bottom; animation: grow .8s cubic-bezier(.2,.7,.2,1) both; }
+.bars i.peak { background: var(--mark); opacity: 1; }
+@keyframes grow { from { transform: scaleY(.15); } }
+.board { display: grid; gap: 8px; font-size: .82rem; }
+.board div { display: grid; grid-template-columns: 18px minmax(0, 1fr) 70px 38px; gap: 8px; align-items: center; font-variant-numeric: tabular-nums; }
+.board b { font-family: var(--mono); font-weight: 500; color: var(--muted); }
+.board .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board .vote { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.board .vote i { display: block; height: 100%; background: var(--accent); }
+.board .score { font-family: var(--mono); text-align: right; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.flow span { font: 500 .74rem/1.2 var(--mono); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
+.flow span.src { border-color: var(--mark); }
+.flow span.dst { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.flow em { font-style: normal; color: var(--muted); font-family: var(--mono); }
+.slip { display: grid; gap: 4px; font: 400 .8rem/1.5 var(--mono); font-variant-numeric: tabular-nums; }
+.slip div { display: flex; justify-content: space-between; gap: 8px; }
+.slip .neg { color: var(--muted); }
+.slip .net { border-top: 1px dashed var(--line); padding-top: 6px; margin-top: 2px; font-weight: 500; color: var(--accent); }
+.roots { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 18px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; align-items: baseline; }
+.roots .list { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .92rem; }
+.roots a { text-decoration: none; border-bottom: 1px solid var(--line); }
+.roots a:hover { border-color: var(--accent); }
+.roots a span { font: 500 .75rem var(--mono); color: var(--muted); margin-left: 4px; }
+
+/* ---------- Loadout ---------- */
+.loadout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; }
+.slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.slot {
+  cursor: pointer; text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 14px;
+  padding: 16px; display: grid; gap: 6px; transition: border-color .2s, transform .15s;
+}
+.slot:hover { transform: translateY(-2px); }
+.slot[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.slot.wide { grid-column: span 2; }
+.slot b { font: 800 1.25rem/1.1 var(--display); letter-spacing: -.02em; }
+.slot small { color: var(--muted); font-size: .82rem; }
+.meter { display: flex; gap: 3px; margin-top: 4px; }
+.meter i { flex: 1; height: 5px; border-radius: 2px; background: var(--line); }
+.meter i.on { background: var(--accent); }
+.kitwrap { display: grid; gap: 18px; align-content: start; }
+.slot .tools { font-size: .82rem; color: var(--muted); line-height: 1.45; }
+.slot .tools em { font-style: normal; font-family: var(--mono); font-size: .72rem; color: var(--accent); }
+.perks { display: grid; gap: 10px; }
+.perkrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.perk {
+  cursor: pointer; border: 1px dashed var(--accent); background: transparent; border-radius: 999px;
+  padding: 9px 14px; font-size: .88rem; font-weight: 500; transition: background .15s, color .15s;
+}
+.perk:hover { background: var(--accent-soft); }
+.perk[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-style: solid; }
+.intel { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 76px); align-self: start; }
+.intel .kit { display: flex; flex-wrap: wrap; gap: 6px; }
+.intel .kit span { font: 500 .76rem/1 var(--mono); padding: 7px 9px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--bg) 25%, var(--fg)); }
+.tally { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 14px; font: 500 .75rem/1.6 var(--mono); color: var(--muted); }
+.tally b { color: var(--fg); font-weight: 500; }
+.intel { background: var(--fg); color: var(--bg); border-radius: 20px; padding: 28px; display: grid; gap: 16px; align-content: start; }
+.intel .label { color: color-mix(in srgb, var(--bg) 60%, var(--fg)); }
+.intel h3 { font-size: 2rem; font-weight: 800; letter-spacing: -.03em; }
+.intel p { color: color-mix(in srgb, var(--bg) 82%, var(--fg)); }
+.intel .stats { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: .9rem; }
+.intel .stats span:nth-child(odd) { font: 500 .7rem/1.9 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--bg) 60%, var(--fg)); }
+
+/* ---------- Certifications ---------- */
+.certs { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.earned { display: grid; gap: 20px; }
+.edu { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: start; }
+.edu .cap { width: 56px; height: 56px; border-radius: 14px; background: var(--accent); color: var(--bg); display: grid; place-items: center; font: 800 1rem/1 var(--display); }
+.edu h3 { font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; }
+.edu p { color: var(--muted); font-size: .93rem; }
+.edu .facts2 { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font: 500 .78rem/1.5 var(--mono); }
+.edu .facts2 b { color: var(--accent); font-weight: 500; }
+.certlist { display: grid; }
+.year { font: 500 .72rem/1 var(--mono); letter-spacing: .1em; color: var(--muted); padding-block: 14px 6px; }
+.cert { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding-block: 12px; border-top: 1px solid var(--line); }
+.issuer { width: 42px; height: 42px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font: 600 .72rem/1 var(--mono); letter-spacing: .02em; }
+.cert b { display: block; font-weight: 600; line-height: 1.35; }
+.cert small { color: var(--muted); font-size: .82rem; }
+.cert .when { font: 500 .75rem/1 var(--mono); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.skilllink { cursor: pointer; border: 0; background: none; padding: 0; margin-top: 4px; font: 500 .72rem/1.4 var(--mono); color: var(--accent); text-align: left; }
+.skilllink:hover { text-decoration: underline; text-underline-offset: 3px; }
+.queue { border: 1px dashed var(--accent); border-radius: 20px; padding: 24px; display: grid; gap: 16px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 76px); }
+.queue h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.03em; }
+.queue ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; counter-reset: q; }
+.queue li { counter-increment: q; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding-block: 14px; border-top: 1px solid var(--line); }
+.queue li::before { content: counter(q); width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font: 500 .75rem/1 var(--mono); color: var(--muted); }
+.queue li b { display: block; font-weight: 600; line-height: 1.35; }
+.queue li p { color: var(--muted); font-size: .88rem; margin-top: 4px; }
+.qmeta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.pill { font: 500 .68rem/1 var(--mono); letter-spacing: .04em; padding: 5px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.pill.studying { background: var(--mark); color: var(--on-mark); border-color: var(--mark); }
+.pill.next { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.qmeta .target { font: 500 .72rem/1 var(--mono); color: var(--muted); }
+.certsum { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 500 .75rem/1.6 var(--mono); color: var(--muted); margin-top: 18px; }
+.certsum b { color: var(--fg); font-weight: 500; }
+
+/* ---------- Beliefs + now ---------- */
+.split { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 48px; }
+.beliefs { display: grid; gap: 0; }
+.belief { border-top: 1px solid var(--line); padding-block: 20px; display: grid; gap: 6px; }
+.belief h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: -.02em; }
+.belief p { color: var(--muted); max-width: 58ch; }
+.now { border: 1px dashed var(--accent); border-radius: 20px; padding: 24px; display: grid; gap: 14px; align-content: start; }
+.now ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.now li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 10px; font-size: .95rem; }
+.now li::before { content: ""; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: var(--accent); }
+.now li span { color: var(--muted); }
+.offclock { display: grid; gap: 6px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .92rem; color: var(--muted); }
+
+/* ---------- Contact builder ---------- */
+.contact { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+.contact h2 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.02; }
+.contact .left { display: grid; gap: 22px; align-content: start; }
+.pick { display: grid; gap: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { cursor: pointer; border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 9px 14px; font-size: .9rem; transition: all .15s; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.draft { display: grid; gap: 14px; align-content: start; }
+.letter { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 20px; font-size: .98rem; line-height: 1.6; min-height: 190px; white-space: pre-wrap; }
+.to { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; font: 500 .9rem var(--mono); }
+.to .val { user-select: all; overflow-wrap: anywhere; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.copied { font: 500 .8rem var(--mono); color: var(--accent); }
+.elsewhere { display: flex; flex-wrap: wrap; gap: 8px; }
+.elsewhere a { text-decoration: none; font: 500 .78rem/1 var(--mono); padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
+.elsewhere a:hover { border-color: var(--accent); }
+
+footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-block: 20px 8px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .top nav { display: none; }
+  .pitch, .notes, .demo, .loadout, .split, .contact { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .proj, .proj.w4, .proj.w2 { grid-column: span 6; }
+  .intel { position: static; }
+  .certs { grid-template-columns: minmax(0, 1fr); }
+  .queue { position: static; }
+  .roots { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  main { gap: 88px; }
+}
+@media (max-width: 560px) {
+  .wrap { padding-inline: 16px; }
+  .status { display: none; }
+  .note, .intel, .contact, .proj { padding: 22px; }
+  .board div { grid-template-columns: 18px minmax(0, 1fr) 50px 34px; }
+  .cert { grid-template-columns: 42px minmax(0, 1fr); }
+  .cert .when { grid-column: 2; }
+  .edu { grid-template-columns: minmax(0, 1fr); }
+  .beats div, .demo li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .slots { grid-template-columns: minmax(0, 1fr); }
+  .slot.wide { grid-column: auto; }
+  .proof div { grid-template-columns: 76px minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
 </head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#hello"><span class="mono-badge">AM</span>Aslam Mamud</a>
+    <nav aria-label="Sections">
+      <a href="#notes">Field notes</a>
+      <a href="#demo">Demo</a>
+      <a href="#projects">Projects</a>
+      <a href="#loadout">Loadout</a>
+      <a href="#certs">Certifications</a>
+      <a href="#how">How I work</a>
+    </nav>
+    <span class="status"><i></i>Taking projects for Q1 2027</span>
+    <a class="btn" href="#contact">Say hello</a>
+  </div>
+</header>
 
-<body data-spy="scroll" data-target="#myNavbar" data-offset="50">
+<main class="wrap">
+  <!-- Hero -->
+  <section class="hero" id="hello">
+    <div class="hello">
+      <div class="face" aria-hidden="true">AM</div>
+      <p>Hi, I'm Aslam. <span>I build Shopify apps and lead the 25 engineers who ship them, from Dhaka.</span></p>
+    </div>
+    <p class="ask">What brings you here?</p>
+    <div class="doors" role="tablist" aria-label="Choose who you are">
+      <button class="door" role="tab" id="d-merchant" aria-selected="true" aria-controls="pitch" data-door="merchant">I need a Shopify app built or fixed</button>
+      <button class="door" role="tab" id="d-hiring" aria-selected="false" aria-controls="pitch" data-door="hiring">I'm hiring an engineering leader</button>
+      <button class="door" role="tab" id="d-dev" aria-selected="false" aria-controls="pitch" data-door="dev">I'm a developer, just looking</button>
+    </div>
+    <div class="pitch panel" id="pitch" role="tabpanel" aria-live="polite"></div>
+  </section>
 
-		<nav id="myNavbar" class="navbar fixed-top navbar-expand-sm navbar-dark bg-dark">
-			<a class="navbar-brand" href="#personalinfo">Home</a>
-			<button class="navbar-toggler togg-button" type="button" data-toggle="collapse" data-target="#navbarToggler" aria-controls="navbarToggler" aria-expanded="false" aria-label="Toggle navigation">
-				<div class="animated-icon"><span></span><span></span><span></span><span></span>
-				</div>
-			</button>
-			<div class="collapse navbar-collapse" id="navbarToggler">
-				<ul class="navbar-nav ml-auto">
-					<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-					<li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-					<li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-					<li class="nav-item"><a class="nav-link" href="#link">Contact</a></li>
-					<li class="nav-item"><a class="nav-link" href="resume/Aslam_Mamud_Lead_Software_Engineer_Resume.pdf" target="_blank" rel="noreferrer noopener" role="button" aria-label="Resume/CV">Resume</a></li>
-				</ul>
-			</div>
-		</nav>
+  <!-- Field notes -->
+  <section id="notes">
+    <div class="sec-intro">
+      <span class="label">Field notes</span>
+      <h2>Problems I've actually had to solve.</h2>
+      <p>Some of what goes into a working Shopify app.</p>
+    </div>
+    <div class="notes">
+      <article class="note big">
+        <span class="label">Shopify · Auth · December 2026</span>
+        <h3>The offline token that quietly stopped refreshing</h3>
+        <dl class="beats">
+          <div><dt>Problem</dt><dd><p>Shopify moved apps to expiring offline tokens. Stores that installed before the change had sessions with no refresh token, and our library assumed they were still valid. Background jobs began failing one shop at a time.</p></dd></div>
+          <div><dt>Fix</dt><dd><p>Wrapped session storage so a session without a refresh token counts as expired. The next admin visit trades it for a refreshable one, and later saves can never wipe a stored refresh token.</p></dd></div>
+          <div><dt>Result</dt><dd><p class="win">Existing stores migrate on their own. No re-installs, no support tickets.</p></dd></div>
+        </dl>
+<pre><code><span class="k">async</span> loadSession(id) {
+  <span class="k">const</span> s = <span class="k">await</span> storage.loadSession(id);
+  <span class="c">// Pre-migration session: force a fresh token exchange</span>
+  <span class="k">if</span> (s && !s.isOnline && !s.refreshToken) s.expires = <span class="k">new</span> Date(<span class="s">0</span>);
+  <span class="k">return</span> s;
+}</code></pre>
+        <div class="meta"><span>Remix</span><span>Shopify OAuth</span><span>Token exchange</span></div>
+      </article>
+      <div class="side">
+        <article class="note">
+          <span class="label">AWS · Cost</span>
+          <h3>15% off the cloud bill while traffic kept climbing</h3>
+          <dl class="beats">
+            <div><dt>Problem</dt><dd><p>Hosting costs were growing faster than the apps' revenue.</p></dd></div>
+            <div><dt>Fix</dt><dd><p>Right-sized instances, moved heavy webhook work onto queues, and tidied storage.</p></dd></div>
+            <div><dt>Result</dt><dd><p class="win">15% lower AWS spend, same uptime.</p></dd></div>
+          </dl>
+        </article>
+        <article class="note">
+          <span class="label">People · Process</span>
+          <h3>From writing code to running a 25-person team</h3>
+          <dl class="beats">
+            <div><dt>Problem</dt><dd><p>A growing team, with releases slowed by handoffs.</p></dd></div>
+            <div><dt>Fix</dt><dd><p>Smaller PRs, clear owners, team leads I mentored myself.</p></dd></div>
+            <div><dt>Result</dt><dd><p class="win">About 25% more shipped per sprint.</p></dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
 
-	<canvas id="canvas">
-		<h1>Hey</h1>
+  <!-- Demo -->
+  <section id="demo" class="demo">
+    <div class="copy">
+      <span class="label">Try it</span>
+      <h2 style="font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800;letter-spacing:-.035em;line-height:1.05">QR Commerce: scan a label and see live stock.</h2>
+      <p>A Shopify app I architected. Merchants print QR labels for products, and staff scan them on the shop floor to see every variant's stock, pulled live from the store. Tap the button on the phone to scan a few sample labels.</p>
+      <ul>
+        <li><span>Shopify side</span><span>Embedded Remix app, Polaris, Billing API</span></li>
+        <li><span>API</span><span>Laravel with the GraphQL Admin API</span></li>
+        <li><span>Mobile</span><span>React Native scanner</span></li>
+        <li><span>My role</span><span>Architecture and lead engineer</span></li>
+      </ul>
+    </div>
+    <div class="stage">
+      <div class="phone">
+        <div class="bar"><span>QR Commerce</span><span>9:41</span></div>
+        <div class="scan" id="scanBox"><canvas id="qr" width="21" height="21" aria-hidden="true"></canvas></div>
+        <div class="result" id="result" aria-live="polite"></div>
+      </div>
+      <button class="btn" id="scanBtn" type="button">Scan next label</button>
+      <span class="label">Sample products, not real store data</span>
+    </div>
+  </section>
 
+  <!-- Projects -->
+  <section id="projects">
+    <div class="proj-head">
+      <div class="sec-intro">
+        <span class="label">More things I've built</span>
+        <h2>Products, platforms and pipelines.</h2>
+        <p>Most of this lives in private repos. I'm happy to walk you through any of it on a call.</p>
+      </div>
+      <div class="chips" id="projFilter" role="group" aria-label="Filter projects">
+        <button class="chip" type="button" aria-pressed="true" data-f="all">All</button>
+        <button class="chip" type="button" aria-pressed="false" data-f="shopify">Shopify</button>
+        <button class="chip" type="button" aria-pressed="false" data-f="laravel">Laravel</button>
+        <button class="chip" type="button" aria-pressed="false" data-f="data">Data</button>
+      </div>
+    </div>
+    <div class="bento">
+      <article class="proj" data-tags="shopify data">
+        <div class="kind"><span class="label">Shopify app · analytics</span><span class="lock">Private repo</span></div>
+        <h3>Max Metrics Analytics</h3>
+        <p>QR campaigns and analytics for Shopify stores. Merchants create codes for products, influencers and in-store staff, then see which scans turn into orders.</p>
+        <div class="viz" aria-hidden="true">
+          <div class="cap"><span>Scans per day</span><span>Sample data</span></div>
+          <div class="bars" id="scanBars"></div>
+        </div>
+        <ul>
+          <li><span>Bulk QR generation runs as background batches with live progress</span></li>
+          <li><span>Scan and sales analytics per product, campaign, influencer and staff member, built on a dynamic GraphQL query builder for orders and products</span></li>
+          <li><span>Subscription billing through Shopify, with plan discounts</span></li>
+        </ul>
+        <div class="meta"><span>Remix</span><span>Prisma</span><span>Polaris</span><span>Billing API</span></div>
+      </article>
 
-	</canvas>
-	<div id="personalinfo" class="container">
-		<div class=".d-sm-block ektufakdei"></div>
-		<div class="row">
-			<div class="col-sm-2"></div>
-			<div class="col-sm-8 px-0 mx-auto ">
+      <article class="proj" data-tags="laravel">
+        <div class="kind"><span class="label">SaaS platform</span><span class="lock">Private repo</span></div>
+        <h3>Festcon</h3>
+        <p>A platform for running contests and festivals. Organisers host contests, people pay to enter, the public votes and judges score.</p>
+        <div class="viz" aria-hidden="true">
+          <div class="cap"><span>Contest leaderboard</span><span>Votes · Judges</span></div>
+          <div class="board">
+            <div><b>1</b><span class="name">Monsoon in Old Dhaka</span><span class="vote"><i style="width:92%"></i></span><span class="score">9.4</span></div>
+            <div><b>2</b><span class="name">Tea Garden Morning</span><span class="vote"><i style="width:74%"></i></span><span class="score">8.9</span></div>
+            <div><b>3</b><span class="name">Rickshaw Art</span><span class="vote"><i style="width:61%"></i></span><span class="score">8.1</span></div>
+          </div>
+        </div>
+        <ul>
+          <li><span>Entry fees through Stripe, PayPal, bKash and SSLCommerz, with Stripe Connect for hosts</span></li>
+          <li><span>Multi-tenant: each host organisation invites its own team and judges</span></li>
+          <li><span>Public voting, judge scoring, entry moderation and fraud checks</span></li>
+        </ul>
+        <div class="meta"><span>Laravel 12</span><span>React 19</span><span>Inertia</span><span>2FA</span></div>
+      </article>
 
-				<!--div class="info-container"-->
-				<div class="col-sm">
-					<h1 class="ml8">
-						<span class="letters-container">
-							<span class="letters letters-left">Hi</span>
-							<span class="letters bang">!</span>
-						</span>
-						<span class="circle circle-white"></span>
-						<span class="circle circle-dark"></span>
-						<span class="circle circle-container"><span class="circle circle-dark-dashed"></span></span>
-					</h1>
-				</div>
-				<div class="col-12">
-					<h1 class="ml5">
-						<span class="text-wrapper">
-							<span class="line line1"></span>
-							<span class="letters letters-left">I am</span>
-							<span class="letters letters-right">Aslam Mamud</span>
-							<span class="line line2"></span>
-						</span>
-					</h1>
-				</div>
-				<div class="col-sm-1"></div>
-				<div class="col-sm-12" style="margin-bottom:10px;"></div>
-				<div class="icon-bar col-10 col-sm-11">
-					<a href="https://www.linkedin.com/in/aslammamud/" target="_blank">
-						<img class="icon" src="img/social/linkden.png" alt="">
-					</a>
-					<a href="https://www.facebook.com/anonymous.mamud/" target="_blank">
-						<img class="icon2" src="img/social/facebook.png" alt="">
-					</a>
-					<a href="https://github.com/aslammamud/" target="_blank">
-						<img class="icon" src="img/social/github.png" alt="">
-					</a>
-					<a href="https://api.whatsapp.com/send/?phone=8801521310261&text=Hello%21+Aslam+Mamud%2C+Let%27s+Chat+on+Whatsapp.&app_absent=0" target="_blank">
-						<img class="icon2" src="img/social/whatsapp.png" alt="">
-					</a>
-					<a href="https://t.me/aslammamud/" target="_blank">
-						<img class="icon" src="img/social/telegram.png" alt="">
-					</a>
-				</div>
-			</div>
-			<div class="col-sm"></div>
-		</div>
-	</div>
+      <article class="proj w4" data-tags="data">
+        <div class="kind"><span class="label">Client work · data engineering</span><span class="lock">Private repo</span></div>
+        <h3>Automotive inventory pipeline</h3>
+        <p>A daily big-data pipeline for about 100 car dealerships. It pulls every vehicle in stock, cleans it in BigQuery, and publishes product feeds that power Google vehicle listing ads.</p>
+        <div class="viz" aria-hidden="true">
+          <div class="cap"><span>Runs daily · ~100 dealers</span><span>GCP</span></div>
+          <div class="flow">
+            <span class="src">MarketCheck API</span><em>→</em><span>Raw</span><em>→</em><span>Staging</span><em>→</em><span>Serving</span><em>→</em><span class="dst">Merchant Center feeds</span>
+          </div>
+        </div>
+        <ul>
+          <li><span>Groups dealers by location so one API search covers many of them, keeping API costs down</span></li>
+          <li><span>Raw, staging and serving layers plus an ops log, so every run can be traced and replayed</span></li>
+          <li><span>Tables partitioned by run date and clustered by dealer and VIN, so queries scan only what they need</span></li>
+        </ul>
+        <div class="meta"><span>Python</span><span>BigQuery</span><span>Cloud Functions</span><span>Docker</span><span>Google Merchant Center</span></div>
+      </article>
 
-	<div id="about" class="container-fluid bg-2">
-		<div class="ektufakdeiv2"></div>
-		<div class="row pt-4 pb-3">
-			<div class="col-12 col-sm-3 d-flex align-items-center">
-				<h1 class="text-left border border-left-0 know-me mb-0">Know Me</h1>
-			</div>
-		</div>
-		<div class="container-fluid">
-			<div class="row justify-content-center align-items-center mb-5">
-				<div class="col-sm-1"></div>
-				<!-- Image and title -->
-				<div class="col-12 col-sm-4 d-flex flex-column align-items-center justify-content-center mb-4 mb-sm-0">
-					<img class="img-fluid" style="border-radius: 12px; max-width: 260px; width: 100%;" src="img/aslam.jpg" alt="aslam">
-					<p style="font-size: 1.5rem; font-weight: 400; font-family: inter;" class="p-3 text-center born mb-0">Sr. Software Engineer (7+ years)</p>
-				</div>
-				<!-- Text content -->
-				<div class="col-12 col-sm-6 d-flex flex-column justify-content-center align-items-start px-4 py-3" style="border-radius: 12px; box-shadow: 0 2px 16px rgba(0,0,0,0.07); min-height: 100%;">
-					<h3 class="w-100 mb-4 font-weight-bold text-left" style="font-size: 2rem; letter-spacing: 0.5px;">
-						Sr. Software Engineer <span style="color:#007bff;">|</span> Technical Lead <span style="color:#007bff;">|</span> Shopify App Expert
-					</h3>
-					<div class="w-100">
-						<p class="mb-3 text-left" style="font-size: 1.1rem; line-height: 1.7;">
-							I am an experienced and results-driven <strong>Software Engineer &amp; Technical Leader</strong> with <strong>7+ years</strong> of expertise in SaaS, Shopify, and full-stack development.<br>
-							Currently serving as <strong>Assistant General Manager at DevsNest OPC</strong>, I fulfill a hybrid role that blends technical leadership, people management, operations, HR liaison, and executive strategy — responsibilities that typically span multiple roles in most organizations.
-						</p>
-						<p class="mb-3 text-left" style="font-size: 1.1rem; line-height: 1.7;">
-							Over the past four years at DevsNest, I progressed from Software Engineer to Lead Software Engineer, and now to Assistant General Manager, leading a <strong>25-person engineering team</strong> while still contributing production-level code, reviewing PRs, and deploying critical systems. I collaborate closely with the CTO, design, and cross-functional teams to bridge strategy with execution, ensuring alignment between technology initiatives and business goals.
-						</p>
-						<p class="mb-3 text-left" style="font-size: 1.1rem; line-height: 1.7;">
-							My technical expertise spans <strong>Laravel, ReactJS, and AWS</strong>, with a strong record of delivering scalable cloud architectures, reducing AWS costs by 15%, and building Shopify SaaS applications that generate multi-six-figure MRR. Alongside technical leadership, I mentor engineers and team leads, foster agile practices that improve productivity by 25%, and support HR/admin functions to enhance team dynamics and individual growth.
-						</p>
-						<p class="mb-4 text-left" style="font-size: 1.1rem; line-height: 1.7;">
-							Passionate about leveraging technology to solve complex challenges, I thrive at the intersection of engineering, leadership, and strategy, driving innovation and organizational success.
-						</p>
-						<div class="text-left">
-							<a class="btn btn-outline-primary btn-lg px-4 py-2" href="resume/Aslam_Mamud_Lead_Software_Engineer_Resume.pdf" target="_blank" rel="noreferrer noopener" role="button" aria-label="Resume/CV" style="font-weight: 600; letter-spacing: 0.5px;">
-								<i class="fas fa-download mr-2"></i>Download Resume
-							</a>
-						</div>
-					</div>
-				</div>
-				<div class="col-sm-1"></div>
-			</div>
-		</div>
-		<div class="ektufakdei"></div>
-	</div>
-	<div id="projects" class="container">
-		<div class="container">
-			<div class="ektufakdei"></div>
-			<h1 class="pb-5 text-center">Some Old Projects</h1>
-			<div class="row slideanim">
-				<div class="col-md-4">
-					<div class="card mb-5 bg-white">
-						<div class="card-body">
-							<h5 class="card-title">Widget Timer</h5>
-							<p class="card-text" style="min-height: 125px;white-space: break-spaces;">It is a Shopify app for merchants who want to show a widget timer on special sells.
+      <article class="proj w2" data-tags="laravel">
+        <div class="kind"><span class="label">Business system</span><span class="lock">Private</span></div>
+        <h3>HRM &amp; Payroll</h3>
+        <p>Attendance, leave, salary structures and payroll that runs on its own each month.</p>
+        <div class="viz" aria-hidden="true">
+          <div class="cap"><span>Payslip</span><span>Sample</span></div>
+          <div class="slip">
+            <div><span>Basic</span><span>৳ 60,000</span></div>
+            <div><span>House rent</span><span>৳ 30,000</span></div>
+            <div><span>Medical</span><span>৳ 6,000</span></div>
+            <div class="neg"><span>Late days ×2</span><span>−৳ 2,000</span></div>
+            <div class="neg"><span>Provident fund</span><span>−৳ 6,000</span></div>
+            <div class="net"><span>Net pay</span><span>৳ 88,000</span></div>
+          </div>
+        </div>
+        <div class="meta"><span>Laravel</span><span>React</span></div>
+      </article>
+    </div>
+    <div class="roots">
+      <span class="label">Where I started · 2020–21</span>
+      <div>
+        <div class="list">
+          <a href="https://github.com/aslammamud/Online-Food-Order-Website">Food ordering site, PHP<span>★ 10</span></a>
+          <a href="https://github.com/aslammamud/Online-Food-Order-App">Food ordering app, Android<span>★ 9</span></a>
+          <a href="https://github.com/aslammamud/Realtime-Chat-Application">Realtime chat, React + Socket.io<span>★ 8</span></a>
+          <a href="https://github.com/aslammamud/Doctors-Appointment-System-App">Doctor appointments, Android<span>★ 6</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-Full project is covered with PHP at backend and MySQL as database.
-							</p>
-							<hr>
-							<div class="pb-3"><a class="badge badge-light card-link">PHP: 100 %</a></div>
-							<p class="card-text text-right"><small class="text-muted">October, 2021</small></p>
-						</div>
-					</div>
-				</div>
-				<div class="col-md-4">
-					<div class="card mb-5 bg-white">
-						<div class="card-body">
-							<h5 class="card-title">AAROT MELA</h5>
-							<p class="card-text" style="min-height: 125px;white-space: break-spaces;">It is an app for various company merchants who has a distributing chain to maintain regularly. 
+  <!-- Loadout -->
+  <section id="loadout">
+    <div class="sec-intro">
+      <span class="label">Loadout</span>
+      <h2>What I bring to a project.</h2>
+      <p>I spend my evenings in shooters, so here's my kit as a loadout. Full-stack from the data warehouse to the app store, plus the leadership to run the team. Tap any slot or perk to see the full kit and where I've used it.</p>
+    </div>
+    <div class="loadout">
+      <div class="kitwrap">
+        <div class="slots" id="slots"></div>
+        <div class="perks">
+          <span class="label">Perks · Leadership</span>
+          <div class="perkrow" id="perks"></div>
+        </div>
+      </div>
+      <aside class="intel" id="intel" aria-live="polite"></aside>
+    </div>
+    <div class="tally" id="tally"></div>
+  </section>
 
-With this app they can easily track down every steps they are covering.</p>
-							<hr>
-							<div class="pb-3"><a class="badge badge-light card-link">JAVA: 80 %</a><a class="badge badge-light card-link">PHP: 20 %</a></div>
-							<p class="card-text text-right"><small class="text-muted">August, 2021</small></p>
-						</div>
-					</div>
-				</div>
-				<div class="col-md-4">
-					<div class="card mb-5 bg-white">
-						<div class="card-body">
-							<h5 class="card-title">DAMDS</h5>
-							<p class="card-text">Find Nearest Hospitals and doctors information through this app. Anyone can easily get doctors appointment and order medicine from this app.</p><a href="https://github.com/aslammamud/DAMDS/archive/main.zip" class="btn btn-outline-secondary mr-3"><i
-									class="fab fa-github"></i> Clone Project</a><a href="https://github.com/aslammamud/DAMDS" target=" _blank" class="btn btn-outline-secondary"><i class="fab fa-github"></i> Repo</a>
-							<hr>
-							<div class="pb-3"><a class="badge badge-light card-link" href="https://github.com/aslammamud/DAMDS/search?l=java" target=" _blank">JAVA: 100 %</a></div>
-							<p class="card-text"><a href="https://github.com/aslammamud/DAMDS/stargazers" target=" _blank" class="text-dark text-decoration-none"><span class="text-dark card-link mr-4"><i class="fab fa-github"></i> Stars <span
-											class="badge badge-dark">0</span></span></a><small class="text-muted">December, 2020</small></p>
-						</div>
-					</div>
-				</div>
+  <!-- Certifications -->
+  <section id="certs">
+    <div class="sec-intro">
+      <span class="label">Certifications &amp; qualifications</span>
+      <h2>Unlocked, and what's in the queue.</h2>
+      <p>What I've studied formally, and the certifications I'm working towards next. Tap a skill under any certificate to see where I use it.</p>
+    </div>
+    <div class="certs">
+      <div class="earned">
+        <div class="edu">
+          <div class="cap" aria-hidden="true">BSc</div>
+          <div>
+            <span class="label">Degree</span>
+            <h3>B.Sc. in Computer Science &amp; Engineering</h3>
+            <p>Daffodil International University, Dhaka</p>
+            <div class="facts2">
+              <span>CGPA <b>3.66</b></span>
+              <span>6th place, <b>Takeoff programming contest</b></span>
+              <span>Member, <b>Computer &amp; Programming Club</b></span>
+            </div>
+          </div>
+        </div>
+        <div class="certlist" id="certList"></div>
+      </div>
+      <aside class="queue">
+        <span class="label">Learning queue</span>
+        <h3>Up next</h3>
+        <ol id="certQueue"></ol>
+      </aside>
+    </div>
+    <div class="certsum" id="certSum"></div>
+  </section>
 
+  <!-- How I work + now -->
+  <section id="how" class="split">
+    <div>
+      <div class="sec-intro" style="margin-bottom:16px">
+        <span class="label">How I work</span>
+        <h2>Things I believe after 7 years of this.</h2>
+      </div>
+      <div class="beliefs">
+        <div class="belief"><h3>Leaders should still ship code.</h3><p>I still review PRs and deploy the risky changes myself. It keeps my estimates honest and earns me the right to push back.</p></div>
+        <div class="belief"><h3>A Shopify app is a business, not just a codebase.</h3><p>Billing, onboarding and support load matter as much as the feature list. I watch MRR and churn alongside error rates.</p></div>
+        <div class="belief"><h3>Platform changes are the real roadmap.</h3><p>Shopify changes APIs, auth and billing every year. Apps that survive plan for that from day one.</p></div>
+        <div class="belief"><h3>Data you can't trace is data you can't trust.</h3><p>Every pipeline I build keeps raw data, logs each run and can replay a bad day. When a number on a dashboard looks wrong, you can find out why in minutes.</p></div>
+        <div class="belief"><h3>Grow people, not headcount.</h3><p>Most of my team leads were engineers I mentored. Promoting from within has scaled better than hiring.</p></div>
+      </div>
+    </div>
+    <aside class="now">
+      <span class="label">Now · December 2026</span>
+      <ul>
+        <li><div>Moving our Shopify apps to expiring offline tokens <span>before the old ones stop working.</span></div></li>
+        <li><div>Adding live variant stock to the QR Commerce scanner <span>so staff stop guessing at sizes.</span></div></li>
+        <li><div>Running a 25-person engineering team <span>as Assistant General Manager at DevsNest OPC.</span></div></li>
+      </ul>
+      <div class="offclock">
+        <span class="label">Off the clock</span>
+        <p>COD4 and PUBG with the squad, too much anime, and vector illustrations I animate for fun.</p>
+      </div>
+    </aside>
+  </section>
 
-				<div class="col-md-4">
-					<div class="card mb-5 bg-white">
-						<div class="card-body">
-							<h5 class="card-title">Doctors Appointment System App</h5>
-							<p class="card-text">Easily get an appointment from doctor automatically and track realtime appointment serial number status through this app.</p><a href="https://github.com/aslammamud/Doctors-Appointment-System-App/archive/main.zip" class="btn btn-outline-secondary mr-3"><i
-									class="fab fa-github"></i> Clone Project</a><a href="https://github.com/aslammamud/Doctors-Appointment-System-App" target=" _blank" class="btn btn-outline-secondary"><i class="fab fa-github"></i> Repo</a>
-							<hr>
-							<div class="pb-3"><a class="badge badge-light card-link" href="https://github.com/aslammamud/Doctors-Appointment-System-App/search?l=java" target=" _blank">JAVA: 100 %</a></div>
-							<p class="card-text"><a href="https://github.com/aslammamud/Doctors-Appointment-System-App/stargazers" target=" _blank" class="text-dark text-decoration-none"><span class="text-dark card-link mr-4"><i class="fab fa-github"></i> Stars <span
-											class="badge badge-dark">7</span></span></a><small class="text-muted">Updated on November 18, 2020</small></p>
-						</div>
-					</div>
-				</div>
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="left">
+      <span class="label">Contact</span>
+      <h2>Tell me what you need. I reply within 24 hours.</h2>
+      <div class="pick">
+        <span class="label">I need help with</span>
+        <div class="chips" data-group="need">
+          <button class="chip" type="button" aria-pressed="true" data-v="building a new Shopify app">A new Shopify app</button>
+          <button class="chip" type="button" aria-pressed="false" data-v="fixing or scaling an existing Shopify app">Fixing an existing app</button>
+          <button class="chip" type="button" aria-pressed="false" data-v="a Laravel backend or API">Laravel backend</button>
+          <button class="chip" type="button" aria-pressed="false" data-v="a senior engineering leadership role">A leadership role</button>
+        </div>
+      </div>
+      <div class="pick">
+        <span class="label">Timeline</span>
+        <div class="chips" data-group="when">
+          <button class="chip" type="button" aria-pressed="false" data-v="as soon as possible">ASAP</button>
+          <button class="chip" type="button" aria-pressed="true" data-v="sometime this quarter">This quarter</button>
+          <button class="chip" type="button" aria-pressed="false" data-v="later; I'm just exploring for now">Just exploring</button>
+        </div>
+      </div>
+      <div class="elsewhere">
+        <a href="https://www.linkedin.com/in/aslammamud/">LinkedIn</a>
+        <a href="https://github.com/aslammamud/">GitHub</a>
+        <a href="https://t.me/aslammamud/">Telegram</a>
+        <a href="https://api.whatsapp.com/send/?phone=8801521310261">WhatsApp</a>
+      </div>
+    </div>
+    <div class="draft">
+      <span class="label">Your message, ready to send</span>
+      <div class="letter" id="letter"></div>
+      <div class="to"><span class="label">To</span><span class="val" id="email">aslammamud@gmail.com</span></div>
+      <div class="row">
+        <button class="btn" id="copyMsg" type="button">Copy message</button>
+        <button class="btn ghost" id="copyEmail" type="button">Copy email</button>
+        <span class="copied" id="copied" hidden>Copied</span>
+      </div>
+    </div>
+  </section>
 
-				<div class="col-md-4">
-					<div class="card mb-5 bg-white">
-						<div class="card-body">
-							<h5 class="card-title">Online Food Order App</h5>
-							<p class="card-text">With this e-commerce online food order app anyone can order food, track their order status easily.</p><a href="https://github.com/aslammamud/Online-Food-Order-App/archive/master.zip" class="btn btn-outline-secondary mr-3"><i
-									class="fab fa-github"></i> Clone Project</a><a href="https://github.com/aslammamud/Online-Food-Order-App" target=" _blank" class="btn btn-outline-secondary"><i class="fab fa-github"></i> Repo</a>
-							<hr>
-							<div class="pb-3"><a class="badge badge-light card-link" href="https://github.com/aslammamud/Online-Food-Order-App/search?l=java" target=" _blank">JAVA: 100 %</a></div>
-							<p class="card-text"><a href="https://github.com/aslammamud/Online-Food-Order-App/stargazers" target=" _blank" class="text-dark text-decoration-none"><span class="text-dark card-link mr-4"><i class="fab fa-github"></i> Stars <span
-											class="badge badge-dark">8</span></span></a><small class="text-muted">Updated on November 4, 2020</small></p>
-						</div>
-					</div>
-				</div>
+  <footer>
+    <span>© 2026 Aslam Mamud · Dhaka, GMT+6</span>
+    <span>Designed and built by me, between matches.</span>
+  </footer>
+</main>
 
-				<div class="col-md-4">
-					<div class="card mb-5 bg-white">
-						<div class="card-body">
-							<h5 class="card-title">Attendance System App</h5>
-							<p class="card-text">It is a simple attendance taking app for the teachers so that they can easily track students attendance without any hassle.</p><a href="https://github.com/aslammamud/Attendance-System-App/archive/master.zip" class="btn btn-outline-secondary mr-3"><i
-									class="fab fa-github"></i> Clone Project</a><a href="https://github.com/aslammamud/Attendance-System-App" target=" _blank" class="btn btn-outline-secondary"><i class="fab fa-github"></i> Repo</a>
-							<hr>
-							<div class="pb-3"><a class="badge badge-light card-link" href="https://github.com/aslammamud/Attendance-System-App/search?l=java" target=" _blank">JAVA: 100 %</a></div>
-							<p class="card-text"><a href="https://github.com/aslammamud/Attendance-System-App/stargazers" target=" _blank" class="text-dark text-decoration-none"><span class="text-dark card-link mr-4"><i class="fab fa-github"></i> Stars <span
-											class="badge badge-dark">7</span></span></a><small class="text-muted">Updated on November 2, 2020</small></p>
-						</div>
-					</div>
-				</div>
+<script>
+/* ---------- Audience switcher ---------- */
+const pitches = {
+  merchant: {
+    h: 'Your Shopify app should <em>pay for itself</em>.',
+    sub: "I've built and run Shopify apps that bring in multi-six-figure MRR. I know billing, onboarding and the platform changes that break apps overnight, so you won't learn about them from angry merchants.",
+    cta: ['Tell me what you need', '#contact', 'See a live demo', '#demo'],
+    proof: [['6-fig', 'monthly recurring revenue across the Shopify SaaS apps I lead'], ['24h', 'reply time, from Dhaka on GMT+6'], ['0', 'reinstalls needed for our latest auth migration']]
+  },
+  hiring: {
+    h: 'I lead 25 engineers and <em>still ship code</em>.',
+    sub: 'I went from Software Engineer to Lead to Assistant General Manager at DevsNest in four years. Today my job covers engineering, people, operations and strategy, and I still review PRs every week.',
+    cta: ['Get in touch', '#contact', 'How I work', '#how'],
+    proof: [['3', 'roles in 4 years at DevsNest OPC'], ['+25%', 'team productivity after reworking our agile process'], ['−15%', 'AWS spend with the same uptime']]
+  },
+  dev: {
+    h: 'I write up the Shopify problems that <em>cost me a weekend</em>.',
+    sub: "Auth migrations, webhook storms, GraphQL rate limits. These field notes are what I'd want to find when searching an error at 2am.",
+    cta: ['Read field notes', '#notes', 'GitHub ↗', 'https://github.com/aslammamud/'],
+    proof: [['7+', 'years of Laravel, React, Shopify APIs and data pipelines'], ['3', 'field notes so far, more coming'], ['∞', 'hours in COD4 that I refuse to count']]
+  }
+};
+const pitchEl = document.getElementById('pitch');
+function showPitch(key) {
+  const p = pitches[key];
+  pitchEl.innerHTML = `
+    <div>
+      <h1>${p.h}</h1>
+      <p class="sub">${p.sub}</p>
+      <div class="cta"><a class="btn" href="${p.cta[1]}">${p.cta[0]}</a><a class="btn ghost" href="${p.cta[3]}">${p.cta[2]}</a></div>
+    </div>
+    <div class="proof">${p.proof.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('')}</div>`;
+  pitchEl.setAttribute('aria-labelledby', 'd-' + key);
+  pitchEl.classList.remove('panel'); void pitchEl.offsetWidth; pitchEl.classList.add('panel');
+  document.querySelectorAll('.door').forEach(d => d.setAttribute('aria-selected', d.dataset.door === key));
+  try { localStorage.setItem('door', key); } catch (e) {}
+}
+document.querySelectorAll('.door').forEach(d => d.addEventListener('click', () => showPitch(d.dataset.door)));
+let savedDoor = 'merchant';
+try { const s = localStorage.getItem('door'); if (pitches[s]) savedDoor = s; } catch (e) {}
+showPitch(savedDoor);
 
-				<div class="col-md-4">
-					<div class="card mb-5 bg-white">
-						<div class="card-body">
-							<h5 class="card-title">Realtime Chat Application</h5>
-							<p class="card-text">Here, React used on the front end, with NodeJS and Socket.io web socket library on the back end.</p><a href="https://github.com/aslammamud/Realtime-Chat-Application/archive/main.zip" class="btn btn-outline-secondary mr-3"><i
-									class="fab fa-github"></i> Clone Project</a><a href="https://github.com/aslammamud/Realtime-Chat-Application" target=" _blank" class="btn btn-outline-secondary"><i class="fab fa-github"></i> Repo</a>
-							<hr>
-							<div class="pb-3"><a class="badge badge-light card-link" href="https://github.com/aslammamud/Realtime-Chat-Application/search?l=javascript" target=" _blank">JS: 60.7 %</a><a class="badge badge-light card-link"
-									href="https://github.com/aslammamud/Realtime-Chat-Application/search?l=html" target=" _blank">HTML: 13.6 %</a><a class="badge badge-light card-link" href="https://github.com/aslammamud/Realtime-Chat-Application/search?l=css" target=" _blank">CSS: 25.7%</a></div>
-							<p class="card-text"><a href="https://github.com/aslammamud/Realtime-Chat-Application/stargazers" target=" _blank" class="text-dark text-decoration-none"><span class="text-dark card-link mr-4"><i class="fab fa-github"></i> Stars <span
-											class="badge badge-dark">7</span></span></a><small class="text-muted">Updated on November 18, 2020</small></p>
-						</div>
-					</div>
-				</div>
+/* ---------- QR demo ---------- */
+function seeded(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+function drawQR(seed) {
+  const c = document.getElementById('qr'), ctx = c.getContext('2d'), n = 21, rnd = seeded(seed);
+  ctx.clearRect(0, 0, n, n);
+  ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--fg').trim();
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (rnd() > .52) ctx.fillRect(x, y, 1, 1);
+  [[0, 0], [n - 7, 0], [0, n - 7]].forEach(([fx, fy]) => {
+    ctx.clearRect(Math.max(fx - 1, 0), Math.max(fy - 1, 0), 8, 8);
+    ctx.fillRect(fx, fy, 7, 7); ctx.clearRect(fx + 1, fy + 1, 5, 5); ctx.fillRect(fx + 2, fy + 2, 3, 3);
+  });
+}
+const products = [
+  { name: 'Linen Overshirt', sku: 'LIN-OS-SAGE', v: [['S', 6], ['M', 14], ['L', 3], ['XL', 0]] },
+  { name: 'Canvas Tote', sku: 'TOTE-NAT', v: [['Natural', 41], ['Black', 2]] },
+  { name: 'Merino Beanie', sku: 'BEAN-MER', v: [['Rust', 9], ['Navy', 0], ['Grey', 18]] },
+  { name: 'Ceramic Mug 350ml', sku: 'MUG-350', v: [['White', 27], ['Speckle', 4]] }
+];
+let pi = 0;
+function renderProduct() {
+  const p = products[pi], total = p.v.reduce((a, [, q]) => a + q, 0);
+  document.getElementById('result').innerHTML = `
+    <b>${p.name}</b><small>${p.sku} · ${total} in stock across ${p.v.length} variants</small>
+    <div class="variants">${p.v.map(([n, q]) => `<span class="${q === 0 ? 'out' : q < 5 ? 'low' : ''}">${n} · ${q}</span>`).join('')}</div>`;
+  drawQR(7919 + pi * 131);
+}
+document.getElementById('scanBtn').addEventListener('click', () => {
+  const box = document.getElementById('scanBox');
+  box.classList.add('busy');
+  setTimeout(() => { pi = (pi + 1) % products.length; renderProduct(); box.classList.remove('busy'); }, 380);
+});
+renderProduct();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => drawQR(7919 + pi * 131));
+new MutationObserver(() => drawQR(7919 + pi * 131)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-				<div class="col-md-4">
-					<div class="card mb-5 bg-white">
-						<div class="card-body">
-							<h5 class="card-title">Online Food Order Website</h5>
-							<p class="card-text">It is a basic php based ecommerce website with Sgnup,Login,Admin and Cart Functionality.</p><a href="https://github.com/aslammamud/Online-Food-Order-Website/archive/main.zip" class="btn btn-outline-secondary mr-3"><i
-									class="fab fa-github"></i> Clone Project</a><a href="https://github.com/aslammamud/Online-Food-Order-Website" target=" _blank" class="btn btn-outline-secondary"><i class="fab fa-github"></i> Repo</a>
-							<hr>
-							<div class="pb-3"><a class="badge badge-light card-link" href="https://github.com/aslammamud/Online-Food-Order-Website/search?l=php" target=" _blank">PHP: 86.4 %</a><a class="badge badge-light card-link"
-									href="https://github.com/aslammamud/Online-Food-Order-Website/search?l=css" target=" _blank">CSS: 11.2 %</a><a class="badge badge-light card-link" href="https://github.com/aslammamud/Online-Food-Order-Website/search?l=html" target=" _blank">HTML: 2.4 %</a></div>
-							<p class="card-text"><a href="https://github.com/aslammamud/Online-Food-Order-Website/stargazers" target=" _blank" class="text-dark text-decoration-none"><span class="text-dark card-link mr-4"><i class="fab fa-github"></i> Stars <span
-											class="badge badge-dark">6</span></span></a><small class="text-muted">Updated on November 6, 2020</small></p>
-						</div>
-					</div>
-				</div>
+/* ---------- Projects ---------- */
+const scans = [22, 30, 26, 41, 38, 35, 52, 47, 44, 61, 58, 90, 66, 63];
+document.getElementById('scanBars').innerHTML = scans.map((v, i) =>
+  `<i class="${v === Math.max(...scans) ? 'peak' : ''}" style="height:${v}%;animation-delay:${i * 40}ms"></i>`).join('');
+document.getElementById('projFilter').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  document.querySelectorAll('#projFilter .chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+  document.querySelectorAll('.proj').forEach(p => p.hidden = b.dataset.f !== 'all' && !p.dataset.tags.includes(b.dataset.f));
+});
 
-								<div class="col-md-4">
-									<div class="card mb-5 bg-white">
-										<div class="card-body">
-											<h5 class="card-title">Shape Your Career</h5>
-											<p class="card-text">It is a basic php based ecommerce website with Sgnup,Login,Admin and Cart Functionality.</p><a href="https://github.com/aslammamud/Shape-Your-Career/archive/main.zip" class="btn btn-outline-secondary mr-3"><i
-													class="fab fa-github"></i> Clone Project</a><a href="https://github.com/aslammamud/Shape-Your-Career" target=" _blank" class="btn btn-outline-secondary"><i class="fab fa-github"></i> Repo</a>
-											<hr>
-											<div class="pb-3"><a class="badge badge-light card-link" href="https://github.com/aslammamud/Shape-Your-Career/search?l=php" target=" _blank">PHP: 1.7 %</a><a class="badge badge-light card-link"
-													href="https://github.com/aslammamud/Shape-Your-Career/search?l=css" target=" _blank">CSS: 2.5 %</a><a class="badge badge-light card-link" href="https://github.com/aslammamud/Shape-Your-Career/search?l=html" target=" _blank">HTML: 95.8 %</a></div>
-											<p class="card-text"><a href="https://github.com/aslammamud/Shape-Your-Career/stargazers" target=" _blank" class="text-dark text-decoration-none"><span class="text-dark card-link mr-4"><i class="fab fa-github"></i> Stars <span
-															class="badge badge-dark">1</span></span></a><small class="text-muted">Updated on November 16, 2020</small></p>
-										</div>
-									</div>
-								</div>
+/* ---------- Loadout ---------- */
+const kit = [
+  { slot: 'Primary', name: 'Backend',
+    tools: ['Laravel', 'PHP', 'Node.js', 'REST APIs', 'GraphQL', 'Queues & jobs', 'Webhooks', 'Inertia.js'],
+    why: "Most of my production code lives here: the APIs, queues, webhooks and billing logic that Shopify apps and SaaS platforms run on.",
+    proof: 'Every Shopify app backend at DevsNest, Festcon, HRM & Payroll', since: '2019' },
+  { slot: 'Secondary', name: 'Frontend',
+    tools: ['React', 'Remix', 'TypeScript', 'JavaScript', 'Polaris', 'Tailwind CSS', 'Bootstrap'],
+    why: 'Embedded Shopify admin screens built with Polaris, and full product frontends in React 19 with Inertia.',
+    proof: 'Max Metrics, QR Commerce, Festcon', since: '2020' },
+  { slot: 'Specialist', name: 'Shopify',
+    tools: ['Admin GraphQL API', 'REST API', 'App Bridge', 'Billing API', 'OAuth & token exchange', 'Webhooks', 'App extensions'],
+    why: 'Bulk operations, cost-based rate limits, billing and auth migrations. Knowing where the platform bites is half the job.',
+    proof: 'Shopify SaaS apps with multi-six-figure MRR', since: '2020' },
+  { slot: 'Equipment', name: 'Payments',
+    tools: ['Stripe', 'Stripe Connect', 'PayPal', 'bKash', 'SSLCommerz', 'Shopify Billing'],
+    why: 'Checkout, callbacks, refunds and commission splits across global and Bangladeshi gateways, plus subscription billing inside Shopify.',
+    proof: 'Festcon entry fees and host payouts, Shopify app subscriptions', since: '2021' },
+  { slot: 'Sidearm', name: 'Mobile',
+    tools: ['React Native', 'Android (Java)', 'Firebase', 'Barcode & QR scanning'],
+    why: 'Started out building Android apps in Java. Now I ship React Native apps that talk to the same Laravel APIs as the web.',
+    proof: 'QR Commerce scanner app, early Android apps with ★9 and ★8 on GitHub', since: '2020' },
+  { slot: 'Ammo', name: 'Databases',
+    tools: ['MySQL', 'MongoDB', 'Prisma', 'Firebase', 'Query optimisation', 'Schema design'],
+    why: 'Schema design and indexing for transactional apps that handle orders, payments and payroll without slowing down as they grow.',
+    proof: 'Shopify apps, Festcon, HRM & Payroll', since: '2019' },
+  { slot: 'Recon', name: 'Big data & analytics', wide: true,
+    tools: ['BigQuery', 'Partitioning & clustering', 'ETL / ELT pipelines', 'Python', 'SQL', 'Cloud Storage', 'Cloud Functions', 'Scheduled jobs', 'GraphQL report queries', 'Dashboards', 'MRR & revenue analytics', 'CSV exports'],
+    why: 'I build the pipelines that move large, messy third-party data into clean warehouse tables, and the analytics that turn it into decisions. Raw, staging and serving layers keep every run traceable, and partitioned, clustered tables keep queries fast and cheap.',
+    proof: 'Daily vehicle inventory pipeline for about 100 dealerships, scan and sales analytics in Max Metrics, revenue reporting for Shopify apps', since: '2021' },
+  { slot: 'Support', name: 'Cloud & DevOps',
+    tools: ['AWS', 'GCP', 'Docker', 'Cloud Functions', 'CI/CD', 'Linux servers', 'cPanel deploys'],
+    why: "I own the infrastructure decisions for our Shopify app fleet, including the work that cut the AWS bill by 15%. On GCP I run Dockerised jobs that feed BigQuery.",
+    proof: '15% AWS cost cut, automotive pipeline on GCP', since: '2021' },
+  { slot: 'Armor', name: 'Auth & security',
+    tools: ['OAuth', 'Two-factor auth', 'Social login', 'Roles & permissions', 'Laravel Fortify', 'Multi-tenant access'],
+    why: 'Login, roles and tenant boundaries done properly, so a host only ever sees its own contests and a staff member only their own store.',
+    proof: 'Festcon (5 social logins, 2FA, host tenancy), Shopify token migration', since: '2020' }
+];
+const perks = [
+  { name: 'Team leadership', why: 'I lead a 25-person engineering team as Assistant General Manager, and still review PRs and deploy critical changes myself.', proof: 'DevsNest OPC' },
+  { name: 'Mentoring', why: 'Most of our team leads were engineers I mentored. Growing people has scaled better than hiring.', proof: 'Team leads promoted from within' },
+  { name: 'Agile delivery', why: 'Smaller PRs, clear owners and a steady release rhythm. Our process rework lifted productivity by about 25%.', proof: '+25% team productivity' },
+  { name: 'Architecture & code review', why: 'I set the shape of new products and review the changes that touch billing, auth and data.', proof: 'QR Commerce, Max Metrics, Festcon' },
+  { name: 'Hiring & HR liaison', why: 'I interview, onboard and support the team day to day, and work with HR on growth plans and team health.', proof: 'Assistant General Manager role' },
+  { name: 'Operations & strategy', why: 'I work with the CTO to turn business goals into roadmaps, and keep delivery tied to what the company needs.', proof: 'Executive team at DevsNest' },
+  { name: 'Client communication', why: 'I scope work with clients directly, explain trade-offs in plain language and keep them updated.', proof: 'Client projects, including the automotive pipeline' }
+];
+const slotsEl = document.getElementById('slots'), perksEl = document.getElementById('perks'), intel = document.getElementById('intel');
+function clearPressed() { document.querySelectorAll('.slot, .perk').forEach(b => b.setAttribute('aria-pressed', 'false')); }
+function pickSlot(i) {
+  const k = kit[i];
+  intel.innerHTML = `<span class="label">${k.slot} · since ${k.since}</span><h3>${k.name}</h3><p>${k.why}</p>
+    <div class="kit">${k.tools.map(t => `<span>${t}</span>`).join('')}</div>
+    <div class="stats"><span>Proof</span><span>${k.proof}</span></div>`;
+  clearPressed(); slotsEl.children[i].setAttribute('aria-pressed', 'true');
+}
+function pickPerk(i) {
+  const p = perks[i];
+  intel.innerHTML = `<span class="label">Perk · Leadership</span><h3>${p.name}</h3><p>${p.why}</p>
+    <div class="stats"><span>Proof</span><span>${p.proof}</span></div>`;
+  clearPressed(); perksEl.children[i].setAttribute('aria-pressed', 'true');
+}
+slotsEl.innerHTML = kit.map((k, i) => `
+  <button class="slot${k.wide ? ' wide' : ''}" type="button" aria-pressed="false" data-i="${i}">
+    <span class="label">${k.slot}</span><b>${k.name}</b>
+    <span class="tools">${k.tools.slice(0, 3).join(', ')}${k.tools.length > 3 ? ` <em>+${k.tools.length - 3} more</em>` : ''}</span>
+  </button>`).join('');
+perksEl.innerHTML = perks.map((p, i) => `<button class="perk" type="button" aria-pressed="false" data-i="${i}">${p.name}</button>`).join('');
+slotsEl.querySelectorAll('.slot').forEach(s => s.addEventListener('click', () => pickSlot(+s.dataset.i)));
+perksEl.querySelectorAll('.perk').forEach(p => p.addEventListener('click', () => pickPerk(+p.dataset.i)));
+const toolCount = new Set(kit.flatMap(k => k.tools)).size;
+document.getElementById('tally').innerHTML =
+  `<span><b>${kit.length}</b> areas</span><span><b>${toolCount}</b> tools</span><span><b>${perks.length}</b> leadership perks</span><span><b>7+</b> years</span>`;
+pickSlot(0);
 
-			</div>
-		</div>
-	</div>
+/* ---------- Certifications ---------- */
+// link: ['slot' | 'perk', index into kit / perks]
+const earned = [
+  { title: 'AWS Cloud Practitioner Essentials', issuer: 'Udemy', mono: 'Ud', date: 'Jul 2023', link: ['slot', 7] },
+  { title: 'Microservices Architecture: The Complete Guide', issuer: 'Udemy', mono: 'Ud', date: 'Mar 2023', link: ['slot', 0] },
+  { title: 'Agile Project Management with Jira', issuer: 'Coursera', mono: 'Co', date: 'Jan 2023', link: ['perk', 2] },
+  { title: 'Leadership & Team Management for Engineers', issuer: 'Coursera', mono: 'Co', date: 'Sep 2022', link: ['perk', 0] },
+  { title: 'MS Excel Basics', issuer: 'Bohubrihi', mono: 'Bo', date: 'May 2020', link: ['slot', 6] },
+  { title: 'Front-End Web UI Frameworks and Tools: Bootstrap 4', issuer: 'Coursera', mono: 'Co', date: 'Apr 2020', link: ['slot', 1] },
+  { title: 'Programming for Everybody (Getting Started with Python)', issuer: 'Coursera', mono: 'Co', date: 'Mar 2020', link: ['slot', 6] }
+];
+const queue = [
+  { title: 'AWS Certified Solutions Architect – Associate', status: 'studying', label: 'Studying', target: 'Q1 2027', why: 'The exam that follows Cloud Practitioner, and a formal stamp on the AWS work behind our 15% cost cut.' },
+  { title: 'Google Cloud Professional Data Engineer', status: 'next', label: 'Next', target: 'Q2 2027', why: 'Puts a certificate behind the BigQuery pipelines I already run in production.' },
+  { title: 'Certified Kubernetes Application Developer (CKAD)', status: 'planned', label: 'Planned', target: 'Q3 2027', why: 'We already ship containers with Docker and Kubernetes. This makes it official.' },
+  { title: 'Professional Scrum Master I (PSM I)', status: 'planned', label: 'Planned', target: 'Q4 2027', why: 'Backs up the agile process work that lifted our team productivity by 25%.' }
+];
+function linkName([type, i]) { return type === 'slot' ? kit[i].name : perks[i].name; }
+let lastYear = '';
+document.getElementById('certList').innerHTML = earned.map((c, i) => {
+  const year = c.date.slice(-4), head = year !== lastYear ? `<div class="year">${year}</div>` : '';
+  lastYear = year;
+  return `${head}<div class="cert">
+    <span class="issuer" aria-hidden="true">${c.mono}</span>
+    <div><b>${c.title}</b><small>${c.issuer}</small><br>
+      <button class="skilllink" type="button" data-i="${i}">→ ${linkName(c.link)}</button></div>
+    <span class="when">${c.date}</span></div>`;
+}).join('');
+document.getElementById('certList').addEventListener('click', e => {
+  const b = e.target.closest('.skilllink'); if (!b) return;
+  const [type, i] = earned[+b.dataset.i].link;
+  type === 'slot' ? pickSlot(i) : pickPerk(i);
+  document.getElementById('loadout').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
+document.getElementById('certQueue').innerHTML = queue.map(q => `
+  <li><div><b>${q.title}</b><p>${q.why}</p>
+    <div class="qmeta"><span class="pill ${q.status}">${q.label}</span><span class="target">Target ${q.target}</span></div></div></li>`).join('');
+document.getElementById('certSum').innerHTML =
+  `<span><b>1</b> degree</span><span><b>${earned.length}</b> certificates earned</span><span><b>${queue.length}</b> in the queue</span><span><b>${new Set(earned.map(c => c.issuer)).size}</b> issuers</span>`;
 
-	<div>
-		<div id="skills" class="ektufakdeiv3"></div>
-		<div class="container">
-			<div class="col-12 col-sm-8 mx-auto">
-				<h1 class="pb-1">Skills</h1>
-				<ul class="nav nav-tabs" role="tablist">
-					<li class="nav-item">
-						<a href="#hard-skills" role="tab" data-toggle="tab" class="skills-tab lead nav-link active">Technical Skills</a>
-					</li>
-					<li class="nav-item">
-						<a href="#soft-skills" role="tab" data-toggle="tab" class="skills-tab lead nav-link">Soft Skills</a>
-					</li>
-				</ul>
-				<div class="tab-content">
-					<div id="hard-skills" role="tabpanel" class="fade tab-pane active show">
-						<div class="pt-3 px-1 row">
-							<div class="col-sm-12 col-12">
-								<p class="lead mb-2 mt-5"><h1 class="text-left">Backend</h1>
-								<div style="display: flex;gap: 5px;">
-										<span class="badge badge-primary p-2" style="background-color:#7377ad;">PHP</span>
-										<span class="badge badge-success p-2" style="background-color:#3c873a;">Node Js</span>
-										<span class="badge badge-danger p-2" style="background-color:#f72c1f;">Laravel</span>
-										<span class="badge badge-light p-2" style="background-color:#96bf48; color:#222;">Shopify REST API</span>
-										<span class="badge badge-secondary p-2" style="background-color:#e10098;">GraphQL</span>
-										<span class="badge badge-warning p-2" style="background-color:#efd81d; color:#222;">JavaScript</span>
-										<span class="badge badge-info p-2" style="background-color:#5ed3f3; color:#222;">React Js</span>
-										<span class="badge badge-info p-2" style="background-color:#00758f;">MySQL</span>
-										<span class="badge badge-dark p-2" style="background-color:#4db33d;">MongoDB</span>
-										<span class="badge badge-danger p-2" style="background-color:#ffcb2b; color:#222;">FireBase</span>
-									</p>
-								</div>
-								<div class="col-12 d-flex justify-content-center align-items-center flex-wrap gap-3 p-5 mb-5" style="gap: 30px;">
-									<span style="display: flex; align-items: center; justify-content: center; padding:5px; color: #efd81d;">
-										<i class="fab fa-js-square fa-7x"></i>
-									</span>
-									<span style="display: flex; align-items: center; justify-content: center; padding:5px; color: #7377ad;">
-										<i class="fab fa-php fa-7x"></i>
-									</span>
-									<span style="display: flex; align-items: center; justify-content: center; padding:5px; color: #e7e7e7;">
-										<i class="fas fa-database fa-7x"></i>
-									</span>
-									<span style="display: flex; align-items: center; justify-content: center; padding:5px; color: #f72c1f;">
-										<i class="fab fa-laravel fa-7x"></i>
-									</span>
-									<span style="display: flex; align-items: center; justify-content: center; padding:5px; color: #f72c1f;">
-										<i class="fab fa-aws fa-7x"></i>
-									</span>
-									<span style="display: flex; align-items: center; justify-content: center; padding:5px; color: #5ed3f3;">
-										<i class="fab fa-react fa-7x"></i>
-									</span>
-									<span style="display: flex; align-items: center; justify-content: center; padding:5px; color: #5ed3f3;">
-										<svg height="100px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" style="display: block;">
-											<path d="M388.3 104.1a4.7 4.7 0 0 0 -4.4-4c-2 0-37.2-.8-37.2-.8s-21.6-20.8-29.6-28.8V503.2L442.8 472S388.7 106.5 388.3 104.1zM288.7 70.5a116.7 116.7 0 0 0 -7.2-17.6C271 32.9 255.4 22 237 22a15 15 0 0 0 -4 .4c-.4-.8-1.2-1.2-1.6-2C223.4 11.6 213 7.6 200.6 8c-24 .8-48 18-67.3 48.8-13.6 21.6-24 48.8-26.8 70.1-27.6 8.4-46.8 14.4-47.2 14.8-14 4.4-14.4 4.8-16 18-1.2 10-38 291.8-38 291.8L307.9 504V65.7a41.7 41.7 0 0 0 -4.4 .4S297.9 67.7 288.7 70.5zM233.4 87.7c-16 4.8-33.6 10.4-50.8 15.6 4.8-18.8 14.4-37.6 25.6-50 4.4-4.4 10.4-9.6 17.2-12.8C232.2 54.9 233.8 74.5 233.4 87.7zM200.6 24.4A27.5 27.5 0 0 1 215 28c-6.4 3.2-12.8 8.4-18.8 14.4-15.2 16.4-26.8 42-31.6 66.5-14.4 4.4-28.8 8.8-42 12.8C131.3 83.3 163.8 25.2 200.6 24.4zM154.2 244.6c1.6 25.6 69.3 31.2 73.3 91.7 2.8 47.6-25.2 80.1-65.7 82.5-48.8 3.2-75.7-25.6-75.7-25.6l10.4-44s26.8 20.4 48.4 18.8c14-.8 19.2-12.4 18.8-20.4-2-33.6-57.2-31.6-60.8-86.9-3.2-46.4 27.2-93.3 94.5-97.7 26-1.6 39.2 4.8 39.2 4.8L221.4 225.4s-17.2-8-37.6-6.4C154.2 221 153.8 239.8 154.2 244.6zM249.4 82.9c0-12-1.6-29.2-7.2-43.6 18.4 3.6 27.2 24 31.2 36.4Q262.6 78.7 249.4 82.9z"/>
-										</svg>
-									</span>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div id="soft-skills" role="tabpanel" class="fade tab-pane">
-						<div class="pt-3 px-1 row">
-							<div class="col-sm-12 col-12">
-								<div style="width: 95%;">
-									<p class="lead mb-1 mt-2">Leadership</p>
-									<div class=" progress-bar-animation progress">
-										<div role="progressbar" class="progress-bar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" style="width: 80%;"></div>
-									</div>
-								</div>
-								<div style="width: 95%;">
-									<p class="lead mb-1 mt-2">Project Management</p>
-									<div class=" progress-bar-animation progress">
-										<div role="progressbar" class="progress-bar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" style="width: 80%;"></div>
-									</div>
-								</div>
-								<div style="width: 95%;">
-									<p class="lead mb-1 mt-2">Goal-Oriented</p>
-									<div class=" progress-bar-animation progress">
-										<div role="progressbar" class="progress-bar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" style="width: 80%;"></div>
-									</div>
-								</div>
-								<div style="width: 95%;">
-									<p class="lead mb-1 mt-2">Collaboration</p>
-									<div class=" progress-bar-animation progress">
-										<div role="progressbar" class="progress-bar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" style="width: 90%;"></div>
-									</div>
-								</div>
-								<div style="width: 95%;">
-									<p class="lead mb-1 mt-2">Positivity</p>
-									<div class=" progress-bar-animation progress">
-										<div role="progressbar" class="progress-bar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 75%;"></div>
-									</div>
-								</div>
-								<div style="width: 95%;">
-									<p class="lead mb-1 mt-2">Adaptability</p>
-									<div class=" progress-bar-animation progress">
-										<div role="progressbar" class="progress-bar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" style="width: 85%;"></div>
-									</div>
-								</div>
-								<div style="width: 95%;">
-									<p class="lead mb-1 mt-2">Problem Solving</p>
-									<div class=" progress-bar-animation progress">
-										<div role="progressbar" class="progress-bar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 75%;"></div>
-									</div>
-								</div>
-								<div style="width: 95%;">
-									<p class="lead mb-1 mt-2">Empathy</p>
-									<div class=" progress-bar-animation progress">
-										<div role="progressbar" class="progress-bar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" style="width: 90%;"></div>
-									</div>
-								</div>
-								<div style="width: 95%;">
-									<p class="lead mb-1 mt-2">Organization</p>
-									<div class=" progress-bar-animation progress">
-										<div role="progressbar" class="progress-bar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="width: 70%;"></div>
-									</div>
-								</div>
-								<div style="width: 95%;">
-									<p class="lead mb-1 mt-2">Creativity</p>
-									<div class=" progress-bar-animation progress">
-										<div role="progressbar" class="progress-bar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" style="width: 90%;"></div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
+/* ---------- Contact builder ---------- */
+const letter = document.getElementById('letter');
+function choice(group) { return document.querySelector(`[data-group="${group}"] [aria-pressed="true"]`).dataset.v; }
+function buildLetter() {
+  letter.textContent = `Hi Aslam,\n\nI found your portfolio and I'm looking for help with ${choice('need')}. Timeline: ${choice('when')}.\n\nA bit about us:\n[your store or company, and what's going on]\n\nThanks,\n[your name]`;
+}
+document.querySelectorAll('.chips').forEach(g => g.addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  g.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+  buildLetter();
+}));
+buildLetter();
 
-		</div>
-	</div>
-
-	<div id="hobby">
-		<div class="container">
-			<div class="ektufakdei"></div>
-			<div class="text-center">
-				<h1>Things I Do As Hobby</h1>
-				<div class="ektufakdeiv2"></div>
-				<div class="row">
-					<div class="col-12 col-sm-4 mb-5">
-						<h4 class="pb-3">I like playing shooting games COD4,PUBG and more.</h4>
-						<img src="img/hobby/gaming.webp" class="img-responsive" style="width:100%" alt="Image">
-					</div>
-					<div class="col-12 col-sm-4 mb-5">
-						<h4 class="pb-3">I like watching lots of movies, tv series and animes.</h4>
-						<img src="img/hobby/movies.jpg" class="img-responsive" style="width:100%" alt="Image">
-					</div>
-					<div class="col-12 col-sm-4 mb-5">
-						<h4 class="pb-3">I like making vector illustration and animating things.</h4>
-						<img src="img/hobby/illustration.jpg" class="img-responsive" style="width:100%" alt="Image">
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<div id="timeline" class="container-fluid px-0">
-		<div id="timeline-content">
-			<h1>My Timeline</h1>
-			<ul class="timeline">
-				<li class="event" data-date="Currently">
-					<h3>Assistant General Manager</h3>
-					<p>Promoted as AGM in January 2025</p>
-				</li>
-				<li class="event" data-date="September, 2022">
-					<h3>Lead Software Engineer</h3>
-					<p>Led two successful shopify app's software team. (30 - 40 members)
-						<ul>
-							<li>
-								<p><strong>Navidium Shipping Protection</strong> – Founding Engineer → Team Lead</p>
-								<p>Complete ownership of architecture, frontend/backend, and admin dashboard.</p>
-							</li>
-							<li>
-								<P><strong>Dynamatic Personalized Upsells</strong> – Current Team Lead</P>
-								<p>Team Lead from the very beginning. Architected core backend logic, analytics systems, billing APIs, and event workflows.</p>
-							</li>
-						</ul>
-					</p>
-				</li>
-				<li class="event" data-date="August, 2021">
-					<h3>Backed Developer</h3>
-					<p>My task is to create and maintain Shopify apps for merchants in collaboration with the REST admin API and GraphQL of Shopify.</p>
-				</li>
-				<li class="event" data-date="August, 2021">
-					<h3>My Second Job</h3>
-					<p>Joined as a PHP Backend Developer at DevsNest, Savar, Bangladesh</p>
-				</li>
-				<li class="event" data-date="May, 2021">
-					<h3>Advance Web Development</h3>
-					<p>Started learning API, REST API, Web Security, Cloud Hosting, Networking.</p>
-				</li>
-				<li class="event" data-date="Feb, 2021">
-					<h3>My First Job</h3>
-					<p>Joined as a Jr. PHP Developer at Digital IT Institute, Dhaka, Bangladesh</p>
-				</li>
-				<li class="event" data-date="2020-2021">
-					<h3>Learning Frameworks</h3>
-					<p>Started learning React, PHP OOP MVC and Laravel.</p>
-				</li>
-				<li class="event" data-date="2020">
-					<h3>Learning Web Development</h3>
-					<p>Completed several web projects with HTML5, CSS3, Bootstrap, PHP, JavaScript, jQuery, React, Node.js</p>
-				</li>
-				<li class="event" id="date" data-date="Dec, 2018">
-					<h3>Android Development</h3>
-					<p></p>
-					<p>Started learning to build android apps with java in android studio. I have build 5 useful apps till now and visit my github repository.</p>
-				</li>
-				<li class="event" data-date="Dec, 2017">
-					<h3>Inter University Coding Contest</h3>
-					<p>Secured 6th position among 300 students. (C Progamming)</p>
-				</li>
-			</ul>
-		</div>
-	</div>
-
-	<div class="container-fluid bg-2">
-		<div class="ektufakdei d-none-xs"></div>
-		<h2 id="link" class="text-center">IF YOU NEED ANY HELP WITH SHOPIFY OR LARAVEL APP :: REACH OUT TO ME</h2>
-		<div class="ektufakdeiv3"></div>
-
-		<div class="ektufakdeiv2"></div>
-		<div class="row">
-			<div class="col-12 col-sm-2 offset-sm-1">
-				<h6 class="text-uppercase font-weight-bold">Useful links</h6>
-				<hr class="deep-purple accent-2 mb-4 mt-0 d-inline-block mx-auto" style="width: 60px;">
-				<p><i class="fab fa-telegram-plane"> Telegram: </i> <a href="https://t.me/aslammamud/" target="_blank"> click</a></p>
-				<p><i class="fab fa-github-alt"> Github: </i><a href="https://github.com/aslammamud/" target="_blank"> click</a></p>
-				<p><i class="fab fa-linkedin-in"> Linkedin: </i> <a href="https://www.linkedin.com/in/aslammamud/" target="_blank"> click</a></p>
-
-			</div>
-			<div class="col-12 col-sm-3">
-				<h6 class="text-uppercase font-weight-bold">Contact</h6>
-				<hr class="deep-purple accent-2 mb-4 mt-0 d-inline-block mx-auto" style="width: 60px;">
-				<p> <i class="fas fa-home mr-3"></i> Dhaka, Bangladesh</p>
-				<p> <i class="fas fa-phone mr-3"></i> +88 01521 310261</p>
-				<p> <i class="fas fa-print mr-3"></i> +88 01716471766</p>
-				<p> <i class="fas fa-envelope mr-3"></i> aslammamud@gmail.com</p>
-				<p>Contact me and I'll get back to you within 24 hours.</p>
-			</div>
-			<div class="col-12 col-sm-5">
-				<div class="row">
-					<div class="col-sm-6 form-group">
-						<input class="form-control" id="name" name="name" placeholder="Name" type="text" required>
-					</div>
-					<div class="col-sm-6 form-group">
-						<input class="form-control" id="email" name="email" placeholder="Email" type="email" required>
-					</div>
-				</div>
-				<textarea class="form-control" id="comments" name="comments" placeholder="Comment" rows="5"></textarea>
-				<br>
-				<div class="row">
-					<div class="col-sm-12 form-group">
-						<button class="btn btn-success pull-right" type="submit">Send</button>
-					</div>
-				</div>
-			</div>
-			<div class="col-sm">
-			</div>
-		</div>
-		<div style="padding:20px;" class="container text-center text-md-left"></div>
-		<!-- Footer Links -->
-		<!-- Copyright -->
-		<div class="row modifydate footer-copyright lastfooter text-center">
-			<hr class="mb-4 mt-0 d-inline-block mx-auto" style="width: 400px;">
-			<p class="col-12" id="showHere"></p>
-			<div class="col-12">© 2020 Copyright:Aslam Mamud || Website Design and developed by Aslam Mamud</div>
-		</div>
-	</div>
-
-
-	<script type="text/javascript" src="js/popper.min.js"></script>
-	<script type="text/javascript" src="js/mdb.min.js"></script>
-	<script type="text/javascript" src="js/scripts.js"></script>
+function copy(text, el) {
+  const done = document.getElementById('copied');
+  const show = t => { done.textContent = t; done.hidden = false; clearTimeout(show.t); show.t = setTimeout(() => done.hidden = true, 2200); };
+  navigator.clipboard.writeText(text).then(() => show('Copied'), () => {
+    const r = document.createRange(); r.selectNodeContents(el);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r); show('Selected, press Ctrl+C');
+  });
+}
+document.getElementById('copyMsg').addEventListener('click', () => copy(letter.textContent, letter));
+document.getElementById('copyEmail').addEventListener('click', () => { const e = document.getElementById('email'); copy(e.textContent, e); });
+</script>
 
 </body>
-
 </html>
